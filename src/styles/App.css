@@ -1,1 +1,101 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
 
+/* Calendar Box */
+.calendar-box {
+  width: 80%;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-header button {
+  padding: 8px 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Days Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-head {
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Day Cell */
+.day-cell {
+  height: 90px;
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 5px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  border: 1px solid #ddd;
+}
+
+.day-cell:hover {
+  background: #eaeaea;
+}
+
+.event-title {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Empty placeholder */
+.empty {
+  height: 90px;
+}
+
+/* Popup Background */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Popup Box */
+.popup-box {
+  width: 320px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.popup-box input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.popup-box button {
+  padding: 8px 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
