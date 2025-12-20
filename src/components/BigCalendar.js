@@ -33,11 +33,11 @@ const BigCalendar = ({
   return (
     <div className="calendar-box">
       <div className="calendar-header">
-        <button onClick={prevMonth}>&lt;</button>
+        <button className="btn" onClick={prevMonth}>&lt;</button>
         <h2>
           {monthNames[month]} {year}
         </h2>
-        <button onClick={nextMonth}>&gt;</button>
+        <button className="btn" onClick={nextMonth}>&gt;</button>
       </div>
 
       <div className="calendar-grid">

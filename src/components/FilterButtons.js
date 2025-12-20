@@ -5,6 +5,7 @@ const FilterButtons = ({ filter, setFilter }) => (
     {["all", "past", "upcoming"].map((v) => (
       <button
         key={v}
+        className="btn"
         onClick={() => setFilter(v)}
         style={{
           marginRight: 10,

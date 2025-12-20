@@ -7,7 +7,7 @@ import "./styles/App.css"
 
 const App = () => {
   const [events, setEvents] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(null); // <- fixed name
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -33,15 +33,21 @@ const App = () => {
   };
 
   const saveEvent = (newEvent) => {
-    setEvents([...events, newEvent]);
+    // assign an id to safely update/delete later
+    const eventWithId = { ...newEvent, id: Date.now() };
+    setEvents([...events, eventWithId]);
   };
 
   const updateEvent = (updated) => {
-    setEvents(events.map((ev) => (ev === selectedEvent ? updated : ev)));
+    setEvents(events.map((ev) => (ev.id === updated.id ? updated : ev)));
+    // update selectedEvent reference too
+    setSelectedEvent(updated);
   };
 
   const deleteEvent = () => {
-    setEvents(events.filter((ev) => ev !== selectedEvent));
+    if (!selectedEvent) return;
+    setEvents(events.filter((ev) => ev.id !== selectedEvent.id));
+    setSelectedEvent(null);
   };
 
   const filteredEvents = events.filter((ev) => {

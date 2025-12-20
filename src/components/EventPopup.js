@@ -19,12 +19,12 @@ const EventPopup = ({ selectedDate, setIsPopupOpen, saveEvent }) => {
     <div className="popup">
       <div className="popup-box">
         <h3>Create Event</h3>
-        <p><strong>Date:</strong> {selectedDate.toDateString()}</p>
+        <p><strong>Date:</strong> {selectedDate ? selectedDate.toDateString() : "N/A"}</p>
         <input placeholder="Title" value={title} onChange={(e)=>setTitle(e.target.value)} />
         <input placeholder="Location" value={location} onChange={(e)=>setLocation(e.target.value)} />
 
-        <button onClick={handleSave}>Save</button>
-        <button onClick={() => setIsPopupOpen(false)}>Cancel</button>
+        <button className="btn" onClick={handleSave}>Save</button>
+        <button className="btn" onClick={() => setIsPopupOpen(false)}>Cancel</button>
       </div>
     </div>
   );

@@ -21,17 +21,17 @@ const EventDetailPopup = ({ event, setIsPopupOpen, updateEvent, deleteEvent }) =
             <input value={title} onChange={(e)=>setTitle(e.target.value)} />
             <input value={location} onChange={(e)=>setLocation(e.target.value)} />
 
-            <button onClick={save}>Save</button>
-            <button onClick={() => setIsEditing(false)}>Cancel</button>
+            <button className="btn" onClick={save}>Save</button>
+            <button className="btn" onClick={() => setIsEditing(false)}>Cancel</button>
           </>
         ) : (
           <>
             <p><strong>Title:</strong> {event.title}</p>
             <p><strong>Location:</strong> {event.location}</p>
 
-            <button onClick={() => setIsEditing(true)}>Edit</button>
-            <button onClick={() => { deleteEvent(); setIsPopupOpen(false); }}>Delete</button>
-            <button onClick={() => setIsPopupOpen(false)}>Close</button>
+            <button className="btn" onClick={() => setIsEditing(true)}>Edit</button>
+            <button className="btn" onClick={() => { deleteEvent(); setIsPopupOpen(false); }}>Delete</button>
+            <button className="btn" onClick={() => setIsPopupOpen(false)}>Close</button>
           </>
         )}
       </div>
